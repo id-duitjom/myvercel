@@ -1,0 +1,387 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --accent: #b7ff2b;
+    --bg: #090b0a;
+    --text: #f7f7f7;
+    --muted: #aeb6c6;
+    --card: #ffffff12;
+    --line: #ffffff35;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 25px 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+}
+
+.page:before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .11;
+    filter: blur(85px);
+    right: -180px;
+    top: -190px;
+    pointer-events: none;
+}
+
+header,
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.04em;
+}
+
+.mark {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 19px;
+}
+
+.top-note,
+footer {
+    font-size: 9px;
+    letter-spacing: .15em;
+    color: var(--muted);
+}
+
+.layout {
+    width: min(1100px, 100%);
+    margin: 42px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9%;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.intro {
+    padding: 15px 0;
+}
+
+.eyebrow {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    color: var(--accent);
+}
+
+h1 {
+    font: 800 clamp(39px, 5.2vw, 67px)/1.04 Manrope, sans-serif;
+    letter-spacing: -.07em;
+    margin: 23px 0 17px;
+}
+
+h1 em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+.intro > p,
+.card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 360px;
+}
+
+.art {
+    height: 170px;
+    position: relative;
+    margin-top: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--card), transparent);
+}
+
+.art > span {
+    position: absolute;
+    font: 800 120px Manrope, sans-serif;
+    color: var(--accent);
+    opacity: .65;
+    left: 25px;
+    top: 5px;
+}
+
+.art i {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    right: 20%;
+    top: 20px;
+    box-shadow:
+        0 0 0 18px color-mix(in srgb, var(--accent) 12%, transparent),
+        0 0 0 38px color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.art b {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    background: var(--accent);
+    opacity: .45;
+    border-radius: 18px;
+    transform: rotate(25deg);
+    right: 10%;
+    bottom: 25px;
+}
+
+.art small {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    font-size: 8px;
+    letter-spacing: .17em;
+    color: var(--muted);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #ffffff30;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 25px 70px #0000000d;
+    backdrop-filter: blur(18px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tiny-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 800;
+}
+
+.secure {
+    font-size: 8px;
+    letter-spacing: .1em;
+    color: var(--muted);
+}
+
+h2 {
+    font: 800 28px Manrope, sans-serif;
+    letter-spacing: -.05em;
+    margin: 24px 0 5px;
+}
+
+h2 span {
+    color: var(--accent);
+}
+
+.card-desc {
+    margin: 8px 0 25px;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 17px 0 8px;
+}
+
+input:not([type=checkbox]) {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #111820;
+    color: var(--text);
+    outline: none;
+    font: 12px "DM Sans", sans-serif;
+}
+
+input:focus {
+    border-color: var(--accent);
+}
+
+.label-row,
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.label-row a,
+.options a,
+.signup a {
+    font-size: 10px;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--accent);
+    color: #111;
+    font-weight: 800;
+    margin-top: 23px;
+    cursor: pointer;
+}
+
+button span {
+    float: right;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 9px;
+    margin: 18px 0 0;
+}
+
+.divider:before,
+.divider:after {
+    content: "";
+    height: 1px;
+    background: var(--line);
+    flex: 1;
+}
+
+button.social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 13px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+.social b {
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.signup {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin: 23px 0 0;
+}
+
+footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+    .page {
+        padding: 20px 5%;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin: 35px auto;
+    }
+
+    .intro {
+        padding: 5px 0;
+    }
+
+    h1 {
+        font-size: 47px;
+    }
+
+    .art {
+        height: 115px;
+        margin-top: 22px;
+    }
+
+    .art > span {
+        font-size: 85px;
+        top: -4px;
+    }
+
+    .art i {
+        width: 65px;
+        height: 65px;
+    }
+
+    .card {
+        padding: 25px 22px;
+    }
+
+    .top-note,
+    footer {
+        font-size: 7px;
+    }
+}
+
+/* Local artwork asset, included for offline use */
+
+.art {
+    background-image: url("assets/login-art.svg");
+    background-size: cover;
+    background-position: center;
+}
+
+.art > span,
+.art i,
+.art b {
+    mix-blend-mode: screen;
+}
